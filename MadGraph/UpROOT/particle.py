@@ -90,6 +90,19 @@ def _check_exist(path, signa):
     if metadata.get(KEY) != signa:
         raise FileExistsError(f'{path} ya existe y no corresponde a esta selección o a esta versión del ROOT.')
 
+def _count_particle_rows(paths: Iterable[str, Path], *, status: tuple[int, ...] | None, batch_rows: int) -> Counter[tuple[int, int]]:
+    counts: Counter[tuple[int, int]] = Counter()
+    columns = ['PID', 'Status']
+    for path in paths:
+        with uproot.open(path, array_cache=None) as root:
+            tree = _particle_tree(root, columns)
+            for block in tree.iterate(columns, step_size=batch_rows, library='np', how=dict):
+                frame = pd.DataFrame(block, copy=False)
+                if status is not None:
+                    frame = frame.loc[frame['Status'].isin(status)]
+                counts.update(frame.value_counts(sort=False).to_dict())
+    return counts
+
 def export_particles(
     rf: str | Path,
     output: str | Path | None = None,
@@ -153,13 +166,36 @@ def export_particles(
                     _check_exist(target, signa)
     return target
 
+    # Condicional para determinar partículas finlaes de salida del proceso duro Status=23, para evento de señal
+    # listado de partículas con Status 23
+    # Imprimir partícula y nombre (histograma)
+    # PID de particulas con codigo 23
+    ##########################################
+    # Verificar 
+def final_particles(dataset: str | Path, status: int | Iterable[int]) -> pd.DataFrame:
+    statuses = _codes(status)
+    path = Path(dataset).expanduser()
+    if isinstance(dataset, Path) or path.suffix.lower() == '.root' or path.is_file():
+        paths = (path,)
+    else:
+        if __package__:
+            from .config import ROOT_FILES
+        else:
+            from config import ROOT_FILES
+        paths = ROOT_FILES[dataset]
+    counts = _count_particle_rows(paths, status=statuses, batch_rows=ROWS)
+    rows = [(st, pid, count) for (pid, st), count in sorted(counts.items())]
+    return pd.DataFrame(rows, columns=['Status', 'PID', 'Count'], dtype='int64')
+
 def count_particle_codes(rf: str | Path, *, batch_rows: int = ROWS) -> pd.Series:
-    counts = Counter()
-    with uproot.open(rf, array_cache=None) as root:
-        keys = ['PID', 'Status']
-        tree = _particle_tree(root, keys)
-        for block in tree.iterate(keys, step_size=batch_rows, library='np', how=dict):
-            counts.update(pd.DataFrame(block).value_counts(sort=False).to_dict())
+    # counts = Counter()
+    # with uproot.open(rf, array_cache=None) as root:
+    #     keys = ['PID', 'Status']
+    #     tree = _particle_tree(root, keys)
+    #     for block in tree.iterate(keys, step_size=batch_rows, library='np', how=dict):
+    #         counts.update(pd.DataFrame(block).value_counts(sort=False).to_dict())
+    counts = _count_particle_rows((rf,), status=None, batch_rows=batch_rows)
+    keys = ['PID', 'Status']
     pairs = pd.MultiIndex.from_tuples(list(counts), names=keys)
     totals = pd.Series(list(counts.values()), index=pairs, name='Particles', dtype='int64')
     return totals.sort_values(ascending=False)

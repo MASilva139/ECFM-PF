@@ -505,7 +505,7 @@ def plot_particle_pair_mass(
         title=rf"Espectro de masa de ${label}{label}$",
         xlabel=rf"$m({label}{label})$ [GeV/$c^2$]",
         ylabel="Candidatos/bin",
-        curve_label="Todos",
+        curve_label="",
         bins=bins, mass_range=mass_range, log_x=log_x, log_y=log_y, density=density,
         save=save, data=data, filename=filename, output_dir=output_dir, show=show,
     )
