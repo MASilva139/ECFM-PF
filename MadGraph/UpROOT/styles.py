@@ -9,6 +9,7 @@ from .config import (
     DELPHES_SM01, DELPHES_SM02, DELPHES_SM03, DELPHES_SM04, DELPHES_SM05, 
     DELPHES_SMF01, DELPHES_SMF02, DELPHES_SMF03, DELPHES_SMF04, DELPHES_SMF05,
     DELPHES_DP00, DELPHES_DP01, DELPHES_DP02, DELPHES_DP03, DELPHES_DP04, DELPHES_DP05,
+    DELPHES_DP03_P
 )
 
 class PlotStyle:
@@ -120,6 +121,8 @@ class PlotStyle:
             return DELPHES_DP02
         elif data == 'dp03':
             return DELPHES_DP03
+        elif data == 'dp03_p':
+            return DELPHES_DP03_P
         elif data == 'dp04':
             return DELPHES_DP04
         elif data == 'dp05':

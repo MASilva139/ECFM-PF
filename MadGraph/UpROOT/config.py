@@ -41,6 +41,7 @@ DELPHES_DP00 = DPM_DELPHES / "c00"
 DELPHES_DP01 = DPM_DELPHES / "c01"
 DELPHES_DP02 = DPM_DELPHES / "c02"
 DELPHES_DP03 = DPM_DELPHES / "c03"
+DELPHES_DP03_P = DPM_DELPHES / "c03_p"
 DELPHES_DP04 = DPM_DELPHES / "c04"
 DELPHES_DP05 = DPM_DELPHES / "c05"
 
@@ -115,6 +116,23 @@ ROOT_DATASETS = {
         "HAHM01_01.root",
         "HAHM01_02.root",
     ),
+    "hahm02": (
+        "HAHM02_01.root",
+        "HAHM02_02.root",
+        "HAHM02_03.root",
+    ),
+    "hahm03-00": (
+        "HAHM03-00.root",
+    ),
+    "hahm03": (
+        "HAHM03_01.root",
+        "HAHM03_02.root",
+        "HAHM03_03.root",
+        "HAHM03_04.root",
+        "HAHM03_05.root",
+        "HAHM03_06.root",
+        "HAHM03_07.root",
+    ),
     #################################################
     ############### Archivos planos #################
     #################################################
@@ -144,6 +162,15 @@ ROOT_DATASETS = {
     ),
     "hahm01_p": (
         "hahm01_pandas.root",
+    ),
+    "hahm02_p": (
+        "hahm02_pandas.root",
+    ),
+    "hahm03-00_p": (
+        "hahm03-00_pandas.root",
+    ),
+    "hahm03_p": (
+        "hahm03_pandas.root",
     ),
 }
 
@@ -230,6 +257,36 @@ CONFIGURATIONS = {
         'raw_dataset': 'hahm01',
         'flat_dataset': 'hahm01_p',
         'plot_data': 'dp01',
+        'target_mass': 70.0,
+        'mass_range': (0.00, 100.0),
+        'fit_window': (65.0, 75.0)
+    },
+    ###############################################
+    ################ p p → mu+ mu- ################
+    ###############################################
+    'dp02': {
+        'raw_dataset': 'hahm02',
+        'flat_dataset': 'hahm02_p',
+        'plot_data': 'dp02',
+        'target_mass': 70.0,
+        'mass_range': (0.00, 100.0),
+        'fit_window': (65.0, 75.0)
+    },
+    ################################################
+    ############## p p → dp → mu+ mu- ##############
+    ################################################
+    'dp03_p': {
+        'raw_dataset': 'hahm03-00',
+        'flat_dataset': 'hahm03-00_p',
+        'plot_data': 'dp03_p',
+        'target_mass': 70.0,
+        'mass_range': (0.00, 100.0),
+        'fit_window': (65.0, 75.0)
+    },
+    'dp03': {
+        'raw_dataset': 'hahm03',
+        'flat_dataset': 'hahm03_p',
+        'plot_data': 'dp03',
         'target_mass': 70.0,
         'mass_range': (0.00, 100.0),
         'fit_window': (65.0, 75.0)
