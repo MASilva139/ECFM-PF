@@ -108,6 +108,9 @@ ROOT_DATASETS = {
     "dimuons03": (
         "MG5_pp_dimuons03_200k_01.root",
         "MG5_pp_dimuons03_200k_02.root",
+        "MG5_pp_dimuons03_200k_03.root",
+        "MG5_pp_dimuons03_200k_04.root",
+        "MG5_pp_dimuons03_200k_05.root",
     ),
     "hahm00": (
         "HAHM00.root",

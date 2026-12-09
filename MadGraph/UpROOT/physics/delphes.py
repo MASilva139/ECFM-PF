@@ -276,6 +276,17 @@ def select_muons(
         mask &= muons["Charge"].eq(charge)
     return muons.loc[mask].copy()
 
+def select_leading_muons(muons: pd.DataFrame) -> pd.DataFrame:
+    context = "select_leading_muons"
+    _required(muons, ('event_id', 'object_index', 'PT', 'Charge'), context)
+    keys = _event_keys(muons)
+    ordered = muons.sort_values([*keys, 'PT', 'object_index'], ascending=[*[True] * len(keys), False, True], kind='stable')
+    plus = ordered.loc[ordered['Charge'].gt(0)].drop_duplicates(keys)
+    minus = ordered.loc[ordered['Charge'].lt(0)].drop_duplicates(keys)
+    valid = plus[keys].merge(minus[keys], on=keys, how='inner')
+    result = pd.concat([plus, minus], ignore_index=True).merge(valid, on=keys, how='inner')
+    return result.sort_values([*keys, 'object_index'], kind='stable').reset_index(drop=True)
+
 def select_jets(
     jets: pd.DataFrame,
     *,

@@ -12,6 +12,7 @@ def prepare_dimuon_analysis(
     max_isolation: float | None = None,
     mass_window: tuple[float, float] | None = None,
     max_delta_r: float | None = None,
+    leading_pt: bool = False,
 ) -> pd.DataFrame:
     from ..physics import delphes as phy
     selected_muons = phy.select_muons(
@@ -20,6 +21,8 @@ def prepare_dimuon_analysis(
         max_abs_eta=max_abs_muon_eta,
         max_isolation=max_isolation
     )
+    if leading_pt:
+        selected_muons = phy.select_leading_muons(selected_muons)
     dimuons = phy.build_dimuons(selected_muons, events=events)
     dimuons = phy.calc_dimuon_observables(dimuons)
     dimuons = phy.select_dimuons(
