@@ -437,21 +437,26 @@ def build_dimuons(muons: pd.DataFrame, *, events: pd.DataFrame | None = None, mu
         # else:
         #     mask = muons["Charge"].lt(0)
         mask = muons['Charge'].gt(0) if charge > 0 else muons['Charge'].lt(0)
-        frame = muons.loc[mask, ["event_id", *attributes]].copy()
+        # frame = muons.loc[mask, ["event_id", *attributes]].copy()
+        frame = muons.loc[mask, [*keys, *attributes]].copy()
         renamed = {column: (f"{prefix}_{rc[column]}") for column in attributes}
         return frame.rename(columns=renamed)
     positive = signed(1, "muplus")
     negative = signed(-1, "muminus")
-    candidates = positive.merge(negative, on="event_id", how="inner", validate="many_to_many", sort=False,)
-    candidates["candidate_index"] = (candidates.groupby("event_id", sort=False).cumcount().astype(np.int32))
+    # candidates = positive.merge(negative, on="event_id", how="inner", validate="many_to_many", sort=False,)
+    candidates = positive.merge(negative, on=keys, how="inner", validate="many_to_many", sort=False,)
+    # candidates["candidate_index"] = (candidates.groupby("event_id", sort=False).cumcount().astype(np.int32))
+    candidates["candidate_index"] = (candidates.groupby(keys, sort=False).cumcount().astype(np.int32))
     if events is not None:
         merge_keys = [column for column in keys if column in events.columns]
         _required(events, ("event_id",), context)
         # if events['event_id'].duplicated().any():
         if events.duplicated(merge_keys).any():
             raise ValueError(f"{context}: Events contiene claves duplicadas.")
+        extra = [c for c in events.columns if c in merge_keys or c not in candidates.columns]
         # candidates = candidates.merge(events, on="event_id", how="left", validate="many_to_one", sort=False,)
-        candidates = candidates.merge(events, on=merge_keys, how="left", validate="many_to_one", sort=False)
+        # candidates = candidates.merge(events, on=merge_keys, how="left", validate="many_to_one", sort=False)
+        candidates = candidates.merge(events[extra], on=merge_keys, how="left", validate="many_to_one", sort=False)
     # else:
     elif 'source_entry' in muons.columns:
         # identity_columns = [column for column in ("source_file_id", "source_entry") if column in muons.columns]

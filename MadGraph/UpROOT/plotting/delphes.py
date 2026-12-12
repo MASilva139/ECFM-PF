@@ -1,5 +1,5 @@
 # plotting/delphes
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
@@ -509,3 +509,69 @@ def plot_particle_pair_mass(
         bins=bins, mass_range=mass_range, log_x=log_x, log_y=log_y, density=density,
         save=save, data=data, filename=filename, output_dir=output_dir, show=show,
     )
+
+def _histogram_edges(histogram) -> np.ndarray:
+    context = 'plot_normalized_dimuon_mass'
+    require_columns(histogram, ('x_min', 'x_max', 'dsigma_dx'), context)
+    return np.append(histogram['x_min'].to_numpy(), histogram['x_max'].iloc[-1])
+
+def plot_normalized_dimuon_mass(
+    analyses: Mapping[str, object],
+    *,
+    labels: Sequence[str] | None = None,
+    colors: Sequence[str] | None = None,
+    filled: bool = True,
+    log_x: bool = False,
+    log_y: bool = False,
+    xlim: tuple[float, float] | None = None,
+    title: str = r'Espectro de masa dimuónica normalizada',
+    xlabel: str = r'$m_{\mu\mu}$ [GeV]',
+    ylabel: str = r'$d\sigma_{\mathrm{sel}}/dm_{\mu\mu}$ [pb/GeV]',
+    save: bool = True,
+    filename: str | None = None,
+    data: str,
+    output_dir: str | Path | None = None,
+    show: bool = True
+):
+    if 'histogram' in analyses:
+        analyses = {'Dimuones': analyses}
+    items = list(analyses.items())
+    if labels is not None:
+        if len(labels) != len(items):
+            raise ValueError('labels debe contener un elemento por análisis')
+        items = [(label, result) for label, (_, result) in zip(labels, items)]
+    palette = list(colors) if colors is not None else [PlotStyle.signal, PlotStyle.background_model, PlotStyle.prompt, PlotStyle.displaced]
+    fig, ax = plt.subplots(figsize=(10, 6))
+    positive_min = []
+    for i, (label, result) in enumerate(items):
+        histogram = result['histogram']
+        edges = _histogram_edges(histogram)
+        values = histogram['dsigma_dx'].to_numpy()
+        color = palette[i % len(palette)]
+        if filled:
+            ax.stairs(values, edges, fill=True, color=color, alpha=0.35)
+        ax.stairs(values, edges, linewidth=1.7, label=label)
+        positive = values[values > 0]
+        if positive.size:
+            positive_min.append(positive.min())
+    if log_y:
+        ax.set_yscale('log')
+        if positive_min:
+            ax.set_ylim(bottom=min(positive_min) / 2.0)
+    if log_x:
+        ax.set_xscale('log')
+        ax.xaxis.set_major_formatter(ScalarFormatter())
+        # ax.xaxis.set_minor_formatter(NullFormatter)
+    if xlim is not None:
+        ax.set_xlim(*xlim)
+    else:
+        fedges = _histogram_edges(items[0][1]['histogram'])
+        low = fedges[0]
+        if log_x and low <= 0:
+            low = fedges[fedges > 0].min()
+        ax.set_xlim(low, fedges[-1])
+    style_axis(fig, ax, title=title, xlabel=xlabel, ylabel=ylabel)
+    if len(items) > 1 or labels is not None:
+        ax.legend()
+    finalize_figure(fig, save=save, filename=filename, data=data, output_dir=output_dir, show=show)
+    return fig, ax

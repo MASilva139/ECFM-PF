@@ -1,7 +1,9 @@
 # pipelines/delphes
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Sequence
+from typing import Literal
 import matplotlib.pyplot as plt
 import pandas as pd
+import numpy as np
 
 def prepare_dimuon_analysis(
     muons: pd.DataFrame,
@@ -78,3 +80,44 @@ def prepare_zp_pair_analysis(
     **kwargs,
 ) -> dict[str, object]:
     return prepare_particle_analysis(particles, pid=zp_pid, status=status, **kwargs)
+
+def norm_analysis(
+    events: pd.DataFrame,
+    dimuons: pd.DataFrame,
+    type_model: Literal['Signal', 'Background'] = 'Signal',
+    *,
+    mass_range: tuple[float, float] | None = None,
+    bins: int = 100,
+    logarithmic: bool = False
+) -> dict[str, object]:
+    from ..physics import norm
+    if type_model == 'Signal':
+        values = norm.signal_cross_section
+        errors = norm.signal_uncertainty_cross_section
+    elif type_model == 'Background':
+        values = norm.background_cross_section
+        errors = norm.background_uncertainty_cross_section
+    else:
+        raise ValueError(f"norm_analysis: type_model debe ser 'Signal' o 'Background'.")
+    cross_section = norm.get_cs(values, errors)
+    normalized_events = norm.normalize_events(events, cross_section.sigma_pb)
+    keys = ['event_id']
+    if 'source_file_id' in dimuons.columns:
+        keys = ['source_file_id', 'event_id']
+    elif normalized_events['event_id'].duplicated().any():
+        raise ValueError('Falta columna source_file_id en dimuons')
+    weight_columns = ['rel_weight', 'weight_pb']
+    weight_table = normalized_events[['source_file_id', 'event_id', *weight_columns]]
+    normalized_dimuons = dimuons.drop(columns=weight_columns, errors='ignore').join(weight_table.set_index(keys), on=keys, how='left', validate='many_to_one')
+    if normalized_dimuons['weight_pb'].isna().any():
+        raise ValueError('Hay dimuones cuyo evento de origen no figura en events.')
+    from ..plotting.common import histogram_bins 
+    edges = histogram_bins(dimuons['dimuon_mass'], bins=bins, value_range=mass_range, logarithmic=logarithmic)
+    histogram = norm.normalized_histogram(normalized_dimuons['dimuon_mass'], normalized_dimuons['weight_pb'], edges)
+    return {
+        'cross_section': cross_section,
+        'events': normalized_events,
+        'dimuons': normalized_dimuons,
+        'mass_edges': edges,
+        'histogram': histogram
+    }
