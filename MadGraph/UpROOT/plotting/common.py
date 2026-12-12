@@ -51,7 +51,8 @@ def histogram_bins(
     *,
     bins: int | np.ndarray = 100,
     value_range: tuple[float, float] | None = None,
-    logarithmic: bool = False
+    logarithmic: bool = False,
+    as_edges: bool = False
 ):
     values = np.asarray(values, dtype=np.float64)
     values = values[np.isfinite(values)]
@@ -63,20 +64,28 @@ def histogram_bins(
             raise ValueError('Bins con bordes no finitos')
         if np.any(np.diff(edges) <= 0):
             raise ValueError('Los bins logarítmicos deben ser positivos.')
+        if logarithmic and edges[0] <= 0:
+            raise ValueError('Los bins logarítmicos deben ser positivos.')
         return edges
     bins = int(bins)
-    if not logarithmic:
+    if not logarithmic and not as_edges:
         return bins
     positive = values[values > 0]
     if value_range is None:
-        minimum, maximum = np.float(positive.min()), np.float(positive.max())
+        pool = positive if logarithmic else values
+        if pool.size == 0:
+            raise ValueError('Valores inválidos para los bins')
+        # minimum, maximum = np.float(positive.min()), np.float(positive.max())
+        minimum, maximum = float(pool.min()), float(pool.max())
     else:
         minimum, maximum = map(float, value_range)
-        if minimum <= 0:
+        if logarithmic and minimum <= 0:
             if positive.size == 0:
-                raise
+                raise ValueError('Sin valores para bins logarítmicos')
             minimum = float(positive.min())
-    return np.logspace(np.log10(minimum), np.log10(maximum), bins + 1)
+    if logarithmic:
+        return np.logspace(np.log10(minimum), np.log10(maximum), bins + 1)
+    return np.linspace(minimum, maximum, bins + 1)
 
 def draw_histogram(
     ax,
