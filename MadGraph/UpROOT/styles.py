@@ -31,13 +31,18 @@ class PlotStyle:
             "axes.facecolor": DARK_BACKGROUND,
             "axes.edgecolor": LIGHT_TEXT,
             "axes.labelcolor": LIGHT_TEXT,
+            "axes.labelsize": 14,
             "axes.titlecolor": LIGHT_TEXT,
+            "axes.titlesize": 15,
             "xtick.color": LIGHT_TEXT,
+            "xtick.labelsize": 13,
             "ytick.color": LIGHT_TEXT,
+            "ytick.labelsize": 13,
             "text.color": LIGHT_TEXT,
             "grid.alpha": 0.18,
             "grid.linestyle": "--",
             "legend.frameon": False,
+            "legend.fontsize": 12,
             "savefig.facecolor": DARK_BACKGROUND
         })
 
