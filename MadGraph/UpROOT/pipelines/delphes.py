@@ -1,9 +1,10 @@
 # pipelines/delphes
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence, Mapping
 from typing import Literal
 import matplotlib.pyplot as plt
 import pandas as pd
 import numpy as np
+import warnings
 
 def prepare_dimuon_analysis(
     muons: pd.DataFrame,
@@ -115,9 +116,110 @@ def norm_analysis(
     edges = histogram_bins(dimuons['dimuon_mass'], bins=bins, value_range=mass_range, logarithmic=logarithmic)
     histogram = norm.normalized_histogram(normalized_dimuons['dimuon_mass'], normalized_dimuons['weight_pb'], edges)
     return {
+        'type_model': type_model,
         'cross_section': cross_section,
         'events': normalized_events,
         'dimuons': normalized_dimuons,
         'mass_edges': edges,
         'histogram': histogram
     }
+
+def _samples(analyses: Mapping[str, object]) -> dict[str, Mapping[str, object]]:
+    if 'cross_section' in analyses:
+        return {str(analyses.get('type_model', 'muestra')).lower(): analyses}
+    return dict(analyses)
+
+def cross_section_summary(analyses: Mapping[str, object]) -> pd.DataFrame:
+    rows = []
+    for name, result in _samples(analyses).items():
+        cs = result['cross_section']
+        rows.append({
+            'muestra': name,
+            'corridas': cs.dof + 1,
+            'sigma_pb': cs.sigma_pb,
+            'error_pb': cs.error_pb,
+            'chi2': cs.chi2,
+            'dof': cs.dof
+        })
+    return pd.DataFrame(rows)
+
+def run_events_summary(analyses: Mapping[str, object]) -> pd.DataFrame:
+    samples = _samples(analyses)
+    per_run: dict[str, np.ndarray] = {}
+    for name, result in samples.items():
+        events = result['events']
+        if 'source_file_id' in events.columns:
+            counts = events.groupby('source_file_id').size().sort_index().to_numpy()
+        else:
+            counts = np.array([len(events)])
+        per_run[name] = counts
+        n_cs_runs = result['cross_section'].dof + 1
+        if len(counts) != n_cs_runs:
+            warnings.warn(
+                f"{name}: {len(counts)} archivos ROOT, pero σ se combinó con {n_cs_runs} corridas.",
+                stacklevel=2
+            )
+    n_max = max(len(counts) for counts in per_run.values())
+    run_columns = [f'C{i+1} [eventos]' for i in range(n_max)]
+    rows = []
+    for name, counts in per_run.items():
+        padded = [int(c) for c in counts] + [pd.NA] * (n_max - len(counts))
+        # rows.append([name, *padded])
+        rows.append([name, *padded, int(counts.sum())])
+    # columns = ['muestra', *[f'C{i + 1} [eventos]' for i in range(n_max)]]
+    # table = pd.DataFrame(rows, columns=columns)
+    table = pd.DataFrame(rows, columns=['muestra', *run_columns, 'Total'])
+    # table[columns[1:]] = table[columns[1:]].astype('Int64')
+    table[[*run_columns, 'Total']] = table[[*run_columns, 'Total']].astype('Int64')
+    return table
+
+def data_summary(analyses: Mapping[str, object]) -> pd.DataFrame:
+    xs = cross_section_summary(analyses)[['muestra', 'sigma_pb', 'error_pb']]
+    totals = run_events_summary(analyses)[['muestra', 'Total']]
+    data = xs.merge(totals, on='muestra', how='left', validate='one_to_one')
+    data = data.rename(columns={'Total': 'n_total'})
+    data['L_nom_fb'] = (data['n_total'].astype('float64') / data['sigma_pb']) / 1000.0   # pb^-1 -> fb^-1
+    return data
+
+def print_normalization_tables(analyses: Mapping[str, object]) -> None:
+    xs_raw = cross_section_summary(analyses)
+    runs_raw = run_events_summary(analyses)
+    data_raw = data_summary(analyses)
+    xs = xs_raw.rename(columns={
+        'muestra': 'Muestra',
+        'corridas': 'Corridas',
+        'sigma_pb': r'σ̄ [pb]',
+        'error_pb': r'δσ̄ [pb]',
+        'chi2': r'χ²',
+        'dof': 'dof'
+    })
+    print('Secciones eficaces combinadas\n')
+    print(xs.to_string(
+        index=False,
+        formatters={
+            r'σ̄ [pb]': '{:.15f}'.format,
+            r'δσ̄ [pb]': '{:.15f}'.format,
+            r'χ²': '{:.7f}'.format
+        }
+    ))
+    runs = runs_raw.rename(columns={'muestra': 'Muestra'})
+    shown = runs.apply(lambda col: col if col.name == 'Muestra' else col.map(lambda v: '' if pd.isna(v) else f'{int(v):,}'))
+    print('\nEventos por corrida (archivo ROOT)\n')
+    print(shown.to_string(index=False))
+    data = data_raw.rename(columns={
+        'muestra': 'Muestra',
+        'sigma_pb': r'σ̄ [pb]',
+        'error_pb': r'δσ̄ [pb]',
+        'n_total': 'N total',
+        'L_nom_fb': r'L_nom [fb⁻¹]'
+    })
+    print('\nDatos y luminosidad nominal')
+    print(data.to_string(
+        index=False,
+        formatters={
+            r'σ̄ [pb]': '{:.15f}'.format,
+            r'δσ̄ [pb]': '{:.15f}'.format,
+            'N total': '{:,}'.format,
+            r'L_nom [fb⁻¹]': '{:.9f}'.format
+        }
+    ))
