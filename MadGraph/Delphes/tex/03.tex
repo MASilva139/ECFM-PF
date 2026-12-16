@@ -1,6 +1,6 @@
 \section{Configuración en el modelo HAHM}
     \subsection{Tarjeta run\_card.dat}
-    La tarjeta \textit{run\_card.dat} generado para el modelo de HAHM elimina las siguientes variables
+    Para la simulación $pp\to Z'Z'$ se tiene que la tarjeta \textit{run\_card.dat} generada elimina las siguientes variables
     \begin{itemize}
         \item \textbf{Minimum and Maximum pt's (for max, -1 means no cut)}: ptl, ptlmax.
         \item \textbf{Maximum and minimum absolute rapidity (for max, -1 means no cut)}: etal, etalmin.
@@ -57,15 +57,77 @@
         \end{longtblr}
         % \end{tabular}
     \end{center}
+    Para el resto de las pruebas se empleó la simulación en MadGraph
+    \begin{equation*}
+        \begin{aligned}
+            p p \to Z' \to \mu^{+}\mu^{-}
+        \end{aligned}
+    \end{equation*}
+    el cual mantiene el mismo formato de la targeta del modelo \textit{sm} y \textit{sm-full}. 
+
+    \subsection{Tarjeta delphes\_card.dat}
+    Esta targeta no se ve modificada por el tipo de modelo, de manera que para las simulaciones realizadas
+    \begin{equation*}
+        \left.\begin{aligned}
+            \bullet\hs{5} pp \to Z' Z'
+        \end{aligned}\hs{30}\right\|\hs{30}\left.\begin{aligned}
+            \bullet\hs{5} pp \to \mu^{+}\mu^{-}
+        \end{aligned}\hs{30}\right\|\hs{30}\begin{aligned}
+            \bullet\hs{5} pp \to Z' \to \mu^{+}\mu^{-}
+        \end{aligned}
+    \end{equation*}
+    se mantienen los parámetros utilizados en la prueba 03 de los modelos \textit{sm} y \textit{sm-full}.
 
     \subsection{Notas de cada prueba}
     \begin{itemize}
-        \item[§] \textbf{Prueba 01 - xx/xx (f. presentada)}:\\
-        A
-        \item[§] \textbf{Prueba 02 - xx/xx (f. presentada)}:\\
-        A
-        \item[§] \textbf{Prueba 03 - xx/xx (f. presentada)}:\\
-        A
-        \item[§] \textbf{Prueba 04 - xx/xx (f. presentada)}:
-        \item[§] \textbf{Prueba 05 - xx/xx (f. presentada)}:
+        \item[§] \textbf{Prueba 01 - 16/11 (f. presentada)}:\\
+        Simulación de prueba ($pp\to Z'Z'$) para el modelo de matería oscura \textit{HAHM\_MG5model\_v5\_allyuk}. 
+        \begin{itemize}
+            \item[$\divideontimes$] \textbf{\textit{Descripción 01}:} Adición de script para lectura del árbol \textbf{Particles} (análogo al que se tiene del árbol \textbf{Muons}) dentro del archivo \textit{physics/delphes.py}.
+            \begin{itemize}
+                \item Se generó el archivo de prueba de $10.000$ eventos con generado según los parámetros del LHCb, descritos en \textit{Prueba 03} del modelo \textit{sm-full}, para la targeta \textit{delphes\_card.dat}, con el añadido de los calorímetros para el LHCb.
+                \item Se buscó realizar la lectura de los datos con enfoque a los fotones oscuros, con codigo $PID=1023$, considerados como partículas de salida del proceso duro ($Status=23$).
+            \end{itemize}
+            \item[$\divideontimes$] \textbf{\textit{Descripción 02}:} Generación de gráficas de masa invariante.
+            \begin{itemize}
+                \item Se realizaron scripts para la procesar los datos y generar las gráficas para el árbol de partículas, con un enfoque similar al utilizado para el árbol de muones.
+                \item Se generaron gráficas de masa invariante de eventos con doble fotón oscuro ($Z'$), asimismo como para el fotón oscuro, con un $PID=1023$ y $Status=23$.
+            \end{itemize}
+        \end{itemize}
+        \item[§] \textbf{Prueba 02 - 25/11 (f. presentada)}:\\
+        Simulación de 250.000 eventos ($pp\to Z'Z'$) bajo las mismas condiciones de las targetas \textit{run\_card.dat} y \textit{delphes\_card.dat} presentadas en la Prueba 01 (para el modelo de materia oscura).
+        \item[§] \textbf{Prueba 03 - 25/11 (f. presentada)}:\\
+        Simulación de 400.000 eventos ($pp\to \mu^{+}\mu^{-}$), para el modelo \textit{HAHM\_MG5model\_v5\_allyuk}.
+        \begin{itemize}
+            \item[$\divideontimes$] \textbf{\textit{Descripción 01}:} Motivación de la simulación
+            \begin{itemize}
+                \item Se realizó la simulación $pp\to\mu^{+}\mu^{-}$ en el modelo de \textit{HAHM} para verificar la forma que presenta la gráfica de masa invariante para el sistema de dimuones, generados por el árbol de \textbf{Muons}, asi como verificar la gráfica que se obtiene para los muones a partir del árbol \textbf{Particles}.
+            \end{itemize} 
+            \item[$\divideontimes$] \textbf{\textit{Descripción 02}:} Generación de script complementario.
+            \begin{itemize}
+                \item Se realizó un script complementario para la lectura del árbol \textbf{Particle} debido a la cantidad de memoria que se requiere para su lectura, utilizando para ello un sistema de conversión a \code{}.
+            \end{itemize}
+        \end{itemize}
+        \item[§] \textbf{Prueba 04 - 02/12 (f. presentada)}:\\
+        Simulación de prueba (10.000 eventos) para un proceso $pp\to Z'\to\mu^{+}\mu^{-}$, con los parámetros del LHCb dados por las targetas \textit{run\_card.dat} y \textit{delphes\_card.dat} de la Prueba 01, del modelo \textit{HAHM}.
+        \begin{itemize}
+            \item[$\divideontimes$] \textbf{\textit{Descripción 01}:} Motivación de la simulación.
+            \begin{itemize}
+                \item A partir de las pruebas anteriores se vio que la señal dada por la salida de $pp\to Z'Z'$ estaba muy suprimida, de manera que se buscó un enfoque diferente para la simulación.
+                \item Se consideró que una simulación de $pp\to Z' \to\mu^{+}\mu^{-}$ ayudaría en el estudio de la señal con enfoque a los fotones oscuros.
+                \item Con un script se buscaron las partículas ($PID$) con $Status=23$ para verificar si el árbol \textit{Particles} contiene a las partículas posteriores a la simulación de Delphes (MadGraph$\to$Pythia8$\to$Delphes), o por el contrario, son la salida de Pythia8. 
+            \end{itemize}
+        \end{itemize}
+        \item[§] \textbf{Prueba 05 - 09/12 (f. presentada)}:\\
+        Simulación de 700.000 eventos para el proceso de $pp\to Z'\to\mu^{+}\mu^{-}$. 
+        \item[§] \textbf{Prueba 06 - 11/12 (f. presentada)}:\\
+        Normalización de la gráfica de masa invariante de la señal.
+        \begin{itemize}
+            \item[$\divideontimes$] \textbf{\textit{Descripción 01}:} Normalización
+            \begin{itemize}
+                \item Se normalizó la gráfica resultante obtenida de la Prueba 05 a partir de la sección eficaz promedio, dada por la simulación de MadGraph.
+                \item Se determinó la luminosidad nominal de la señal.
+            \end{itemize}
+        \end{itemize}
+        \item[§] \textbf{Prueba 07 - xx/xx (f. presentada)}:
     \end{itemize}

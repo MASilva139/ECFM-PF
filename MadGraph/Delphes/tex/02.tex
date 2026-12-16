@@ -767,6 +767,13 @@ candidate->ErrorD0 = dd0
                 \item Se utilizó la configuración de eficiencia según \textit{delphes\_card\_LHCb.tcl}.
             \end{itemize}
         \end{itemize}
-        \item[§] \textbf{Prueba 04 - /09 (f. presentada)}:
+        \item[§] \textbf{Prueba 04 - 11/12 (f. presentada)}:\\
+        Normalización de la gráfica de background, para una simulación de 1.000.000 eventos.
+        \begin{itemize}
+            \item[$\divideontimes$] Se concatenaron 5 simulaciones, cada una de 200.000 eventos, bajo las mismas condiciones de la Prueba 03 (modelo sm-full).
+            \item[$\divideontimes$] Se generó la gráfica de masa invariante para $\mu^{+}\mu^{-}$, considerando todas las combinaciones que hay (en caso de un evento con más de 2 muones) y para el eventos con mayor momento transverso (según su signo).
+            \item[$\divideontimes$] Se normalizó la gráfica a partir de las secciones eficaces de cada simulación y el peso del evento (descrito por el parámetro $Event/Event.Weight\to event_weight$).
+            \item[$\divideontimes$] Se determinó la luminosidad nominal del background.
+        \end{itemize}
         \item[§] \textbf{Prueba 05 - /09 (f. presentada)}:
     \end{itemize}

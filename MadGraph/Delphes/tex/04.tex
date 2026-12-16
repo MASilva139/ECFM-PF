@@ -1,11 +1,13 @@
 \section{Observaciones y Resultados}
-\vs{-30}
+\vs{-50}
+\subsection{Modelo SM y SM-FULL}
+\vs{-40}
 % colspec={|X[j,h]|c|c|}  <--- Versión anterior (3 columnas)
 \begin{longtblr}[]{colspec={|X[c,m]|X[c,m]|}, hlines}
     \SetCell[c=2]{j}{\textbf{Observación: Prueba 01}}  \\
     {En las siguientes gráficas se utilizó el modelo sm (predeterminado por el simulador). La primer gráfica muestra la masa invariante $m(\mu^{+}\mu^{-})$, mientras que la segunda gráfica está en escala logarítmica para el eje y. Los datos de la masa empiezan a partir de los $20\,[GeV]$, lo cual se debe a las condiciones que imponen la \textit{run\_card.dat} y posiblemente \textit{delphes\_card.dat}.} & {\textit{Proximas metas}: Lograr datos con masas $m_{\mu\mu}<20.0\,[GeV]$ y motivos del porque se tiene una masa para $\mu^{-}=0$.} \\
     \SetCell[c=2]{c}{\textbf{Modelo sm}} \\
-    {\textit{Escala lineal en ambos ejes}\\\includegraphics[width=\linewidth]{../assets/images/delphes/c00/two_muon_mass_01.png}} & {\textit{Escala logarítmica solamente en el eje y}\\\includegraphics[width=\linewidth]{../assets/images/delphes/c00/dimuon_mass_01.png}} \\\hline\hline
+    {\textit{Escala lineal en ambos ejes}\\\includegraphics[width=0.95\linewidth]{../assets/images/delphes/c00/two_muon_mass_01.png}} & {\textit{Escala logarítmica solamente en el eje y}\\\includegraphics[width=\linewidth]{../assets/images/delphes/c00/dimuon_mass_01.png}} \\\hline\hline
     \SetCell[c=2]{j}{\textbf{Observación: Prueba 02}} \\
     {Modelos empleados sm y sm-full. Las primeras dos gráficas (de cada apartado) corresponden a un corte de mmll y mmnl de $10.0\,[GeV]$ (masa invariante), mientras que las últimas dos gráficas corresponden a un corte para masa invariante de $70.0\,[GeV]$ (con escala logarítmica los ejes x, y). Se aplicaron cortes para que la pseudo-rapidez ($\eta$) se encuentre dentro del rango de $2<\eta<5$ (para cumplir con el criterio del LHCb).} & {\textit{Proximas metas}: Buscar aceptaciones/parámetros del LHCb para la detección de muones.} \\
     \textbf{Modelo sm} & \textbf{Modelo sm-full} \\
@@ -13,9 +15,41 @@
     { \textit{X: esc. Lineal \& Y: esc. log. (corte) - 10 $[GeV]$}\\\includegraphics[width=\linewidth]{../assets/images/delphes/sm_model/c01/dimuon_mass_01_cut.png} } & { \textit{X: esc. Lineal \& Y: esc. log. (corte) - 10 $[GeV]$}\\\includegraphics[width=\linewidth]{../assets/images/delphes/smf_model/c01/dimuon_mass_01_cut.png} } \\
     { \textit{X: esc. log. \& Y: esc. log. (sin corte) - 70 $[GeV]$}\\\includegraphics[width=\linewidth]{../assets/images/delphes/sm_model/c01/dimuon_mass_70GeV_01.png} } & { \textit{X: esc. log. \& Y: esc. log. (sin corte) - 70 $[GeV]$}\\\includegraphics[width=\linewidth]{../assets/images/delphes/smf_model/c01/dimuon_mass_70GeV_01.png} } \\
     { \textit{X: esc. log. \& Y: esc. log. (corte) - 70 $[GeV]$}\\\includegraphics[width=\linewidth]{../assets/images/delphes/sm_model/c01/dimuon_mass_70GeV_01_cut.png} } & { \textit{X: esc. log. \& Y: esc. log. (corte) - 70 $[GeV]$}\\\includegraphics[width=\linewidth]{../assets/images/delphes/smf_model/c01/dimuon_mass_70GeV_01_cut.png} } \\\hline\hline
-    \SetCell[c=2]{j}{\textbf{Observación: Prueba 03}} \\
+    \SetCell[c=2]{j}{\textbf{Observación (Modelo SM y SM-Full): Prueba 03}} \\
     {Se aplicaron aceptaciones del LHCb según la tarjeta delphes\_card\_LHCb.tcl dentro de delphes\_card.dat. La formula de eficiencia para el módulo MuonTrackingEfficiency es una aproximación considerada de la literatura leida en el documento \textit{Measurement of the track reconstruction efficiency at LHCb} para trazas largas, dado que no se encontro más documentación del tracking de Muones en el LHCb.} & {Las gráficas estan realizadas con una escala logarítmica en el eje y, mientras que se le aplica la escala logarítmica a la masa invariante para graficarla directamente en el eje x sin tener que aplicar escala logarítmica en el eje, para evitar perder la visibilidad de los bines ubicados en la región de $m_{\mu\mu}>10.0\,[GeV]$.} \\
     \textbf{Modelo sm} & \textbf{Modelo sm-full} \\
     { \textbf{x: esc. lineal \& y: esc. log.}\\\includegraphics[width=\linewidth]{../assets/images/delphes/sm_model/c02/dimuon_mass_70GeV_00.png} } & { \textbf{x: esc. lineal \& y: esc. log.}\\\includegraphics[width=\linewidth]{../assets/images/delphes/smf_model/c02/dimuon_mass_70GeV_00.png} } \\
-    { \textbf{x: esc. log. \& y: esc. log.}\\\includegraphics[width=\linewidth]{../assets/images/delphes/sm_model/c02/dimuon_mass_70GeV_01.png} } & { \textbf{x: esc. log. \& y: esc. log.}\\\includegraphics[width=\linewidth]{../assets/images/delphes/smf_model/c02/dimuon_mass_70GeV_01.png} } \\
+    { \textbf{x: esc. log. \& y: esc. log.}\\\includegraphics[width=\linewidth]{../assets/images/delphes/sm_model/c02/dimuon_mass_70GeV_01.png} } & { \textbf{x: esc. log. \& y: esc. log.}\\\includegraphics[width=\linewidth]{../assets/images/delphes/smf_model/c02/dimuon_mass_70GeV_01.png} } \\\hline\hline
+    \SetCell[c=2]{j}{\textbf{Observación: Prueba 04}} \\
+    {Se conservaron los parámetros empleados según la convensión del LHCb, descritos en la Prueba 03 para la generación de simulaciones.} & {} \\
+    \textbf{Modelo sm-full (normal)} & \textbf{Modelo sm-full (normalizado)} \\
+    { \textbf{Todas las posibles combinaciones de $\mu^{+}\mu^{-}$}\\\includegraphics[width=\linewidth]{../assets/images/delphes/smf_model/c03/dimuon_mass_01.png} } & { \textbf{Todas las posibles combinaciones de $\mu^{+}\mu^{-}$}\\\includegraphics[width=\linewidth]{../assets/images/delphes/smf_model/c03/normalized_dimuon_mass.png} } \\
+    { \textbf{Muones $\mu^{+}\mu^{-}$ con mayor $P_{T}$}\\\includegraphics[width=\linewidth]{../assets/images/delphes/smf_model/c03/dimuon_mass_01_cut.png} } & { \textbf{Muones $\mu^{+}\mu^{-}$ con mayor $P_{T}$}\\\includegraphics[width=\linewidth]{../assets/images/delphes/smf_model/c03/normalized_dimuon_mass_pt.png} } \\
+\end{longtblr}
+
+\newpage
+\subsection{Model HAHM\_MG5model\_v5\_allyuk}
+\vs{-40}
+\begin{longtblr}[]{colspec={|X[c,m]|X[c,m]|}, hlines}
+    \SetCell[c=2]{j}{\textbf{Observación: Prueba 01}} \\
+    { Se conservaron los parámetros empleados según la convensión del LHCb, descritos en la Prueba 03 para la generación de simulaciones. Así mismo, se busca determinar los $Status$ que posee la partícula del fotón oscuro ($PID=1023$) y se graficarán aquellas que posean $Status=23$. } & { Se verificó el árbol de muones, para verificar si se podría aplicar un analisis de dimuones; sin embargo, este casi no presento eventos con muones (como máximo 5 eventos que contienen muones), de manera que se procedió con un analisis del árbol de partículas. } \\
+    { \includegraphics[width=\linewidth]{../assets/images/delphes/dp_model/c00/particle_mass_pid1023_st23.png} } & { \includegraphics[width=\linewidth]{../assets/images/delphes/dp_model/c00/particle_pair_mass_pid1023_st23.png} } \\\hline\hline
+    \SetCell[c=2]{j}{\textbf{Observación: Prueba 02}} \\
+    { Se realizaron simulaciones para el proceso $pp\to Z'Z'$ para un total de 250.000 eventos (concatenados y con diferente semilla aleatoria). } & { Se empleó un sistema de lectura de parquet para el árbol \textbf{Particle} debido a que la lectura usual consumía mucha memoria; así mismo se veríficó por medio de un script las partículas de salida del proceso duro ($Status=23$), analizando el archivo root original, donde se observó que la única partícula de salida era el fotón oscuro ($PID=1023$). } \\
+    { \includegraphics[width=\linewidth]{../assets/images/delphes/dp_model/c01/particle_mass_pid1023_st23.png} } & { \includegraphics[width=\linewidth]{../assets/images/delphes/dp_model/c01/particle_pair_mass_pid1023_st23.png} } \\\hline\hline
+    \SetCell[c=2]{j}{\textbf{Observación: Prueba 03}} \\
+    { Se realizaron simulaciones para el proceso $pp\to \mu^{+}\mu^{-}$ para un total de 400.000 eventos (concatenados y con diferente semilla aleatoria). Para verificar la forma de la gráfica de los muones ($PID=\pm13$) del árbol \textbf{Particle} respecto a los del árbol \textbf{Muon}. } & { Se verificó que la única salida del proceso duro ($Status=23$) corresponde a las partículas con $PID=\pm13$ (muones); así mismo, las gráficas de masa invariante para cada árbol (\textit{Particle} y \textbf{Muon}) difieren completamente. } \\
+    { \textbf{Espectro de masa invariante de $\mu^{+}\mu^{-}$ (Árbol: Particle)}\\\includegraphics[width=\linewidth]{../assets/images/delphes/dp_model/c02/particle_pair_mass_pid1023_st23.png} } & { \textbf{Espectro de masa invariante de $\mu^{+}\mu^{-}$ (Árbol: Muon)}\\\includegraphics[width=\linewidth]{../assets/images/delphes/dp_model/c02/dimuon_mass_70GeV_01.png} } \\\hline\hline
+    \SetCell[c=2]{j}{\textbf{Observación: Prueba 04}} \\
+    { Se realizó una simulación de prueba para el proceso $pp\to Z'\to\mu^{+}\mu^{-}$, con 10.000 eventos. Para verificar la forma de la gráfica de la masa invariante del sistema dimuónico. } & { Se graficarón tanto el espectro de masa de los eventos de pares de fotones oscuros (Z') con $Status=44$, correspondiente a partículas producidas por shower de estado inicial (salida desplazada por una ramificación), como el espectro de masa invariante del sistema dimuonico. } \\
+    { \textbf{Espectro de masa invariante de $Z'Z',\,\,(Status=44)$ (Árbol: Particle)}\\\includegraphics[width=\linewidth]{../assets/images/delphes/dp_model/c03_p/particle_pair_mass_pid1023_st44.png} } & { \textbf{Espectro de masa invariante de $\mu^{+}\mu^{-}$ (Árbol: Muon)}\\\includegraphics[width=\linewidth]{../assets/images/delphes/dp_model/c03_p/dimuon_mass_70GeV_01.png} } \\\hline\hline
+    \SetCell[c=2]{j}{\textbf{Observación: Prueba 05}} \\
+    { Se realizaron varias simulaciones para el proceso $pp\to Z'\to\mu^{+}\mu^{-}$, con un total de 700.000 eventos, dado que se observó un pico (tendencia a una delta) en la gráfica de masa invariante del sistema dimuónico en la Prueba 04. } & { Se graficarón tanto el espectro de masa de los eventos de pares de fotones oscuros (Z') con $Status=44$ como el espectro de masa invariante del sistema dimuonico. } \\
+    { \textbf{Espectro de masa invariante de $Z'Z',\,\,(Status=44)$ (Árbol: Particle)}\\\includegraphics[width=\linewidth]{../assets/images/delphes/dp_model/c03/particle_pair_mass_pid1023_st23.png} } & { \textbf{Espectro de masa invariante de $\mu^{+}\mu^{-}$ (Árbol: Muon)}\\\includegraphics[width=\linewidth]{../assets/images/delphes/dp_model/c03/dimuon_mass.png} } \\\hline\hline
+    \SetCell[c=2]{j}{\textbf{Observación: Prueba 06}} \\
+    { Con los datos de la Prueba 05 se procedio a realizar un script que busque los muones más transversos en cada evento (para el sistema dimuónico, en eventos con más de 2 muones), además de mantener el sistema que considera todos los posibles pares formados; por tanto, se tiene dos gráficas de masa invariante para el sistema dimuónico. } & { Se normalizó la gráfica de masa invariante utilizando el promedio de la sección eficaz (de cada una de las simulaciones) y empleando el sistema de pesos de cada evento, descrito en el apartado \textit{Event/Event.Weight}. } \\
+    \SetCell[c=2]{j}{\textbf{Masa invariante $\mu^{+}\mu^{-}$, sistema con todas las combinaciones}} \\
+    { \textbf{Gráfica sin normalizar}\\\includegraphics[width=\linewidth]{../assets/images/delphes/dp_model/c03/dimuon_mass.png} } & { \textbf{Gráfica normalizada}\\\includegraphics[width=\linewidth]{../assets/images/delphes/dp_model/c03/normalized_dimuon_mass.png} } \\
+    \SetCell[c=2]{j}{\textbf{Masa invariante $\mu^{+}\mu^{-}$, sistema con los muones más transversos}} \\
+    { \textbf{Gráfica sin normalizar}\\\includegraphics[width=\linewidth]{../assets/images/delphes/dp_model/c03/dimuon_mass_pt.png} } & { \textbf{Gráfica normalizada}\\\includegraphics[width=\linewidth]{../assets/images/delphes/dp_model/c03/normalized_dimuon_mass_pt.png} } \\\hline\hline
 \end{longtblr}
